@@ -1,8 +1,4 @@
 # 内容：台湾节点
-# 数量：5条
+# 数量：1条
 USER-AGENT,台湾节点*
-DOMAIN-SUFFIX,androidtvwatsonfe-pa.googleapis.com
-DOMAIN-SUFFIX,androidtvchannels-pa.googleapis.com
-DOMAIN-SUFFIX,androidtvremoteconfig-pa.googleapis.com
-DOMAIN-SUFFIX,firebaseremoteconfig.googleapis.com
 DOMAIN-SUFFIX,91crdj.com
