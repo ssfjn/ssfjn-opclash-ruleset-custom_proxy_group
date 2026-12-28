@@ -1,6 +1,6 @@
 # 内容：流媒体自建网址
 # 数量：3条
-USER-AGENT,自建国外节点网址*
+USER-AGENT,流媒体自建网址*
 DOMAIN-SUFFIX,embyclub.maoxiong.cloud
 DOMAIN-SUFFIX,pornemby.maoxiong.cloud
 DOMAIN-SUFFIX,hoshino.maoxiong.cloud
