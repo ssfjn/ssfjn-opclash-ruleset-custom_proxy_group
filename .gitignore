@@ -1,0 +1,6 @@
+__pycache__/
+*.candidate.yaml
+*.local.yaml
+OpenClash-Custom-20*.yaml
+.env*
+probe.yaml
