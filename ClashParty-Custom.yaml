@@ -1,0 +1,361 @@
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: info
+ipv6: false
+proxy-providers:
+  Airport:
+    type: http
+    url: https://subscription.invalid/replace-locally
+    path: ./proxy_provider/ssfjn-airport.yaml
+    interval: 3600
+    health-check:
+      enable: true
+      url: https://www.gstatic.com/generate_204
+      interval: 300
+proxy-groups:
+- name: 🚀 节点选择
+  type: select
+  proxies:
+  - ♻️ 自动选择
+  - 🎥 奈飞视频
+  - 🖥️ Google TV
+  - 🎵 Tik Tok
+  - DIRECT
+  use:
+  - Airport
+- name: ♻️ 自动选择
+  type: url-test
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+  use:
+  - Airport
+  filter: (香港|HK|Hong Kong|🇭🇰|HongKong)
+  exclude-filter: (IEPL|2\.0|2倍|2x|3\.0|3倍|3x|4\.0|4倍|4x|5\.0|5倍|5x|emby)
+- name: 🌍 国外媒体
+  type: select
+  proxies:
+  - 🚀 节点选择
+  - ♻️ 自动选择
+  - 🎥 奈飞视频
+  - 🖥️ Google TV
+  - 🎵 Tik Tok
+  - 🥽 MetaQuest
+  - 🎯 全球直连
+  use:
+  - Airport
+- name: 📲 电报信息
+  type: select
+  proxies:
+  - 🚀 节点选择
+  - ♻️ 自动选择
+  - 🎯 全球直连
+  use:
+  - Airport
+- name: Ⓜ️ 微软服务
+  type: select
+  proxies:
+  - 🎯 全球直连
+  - 🚀 节点选择
+  use:
+  - Airport
+- name: 🍎 苹果服务
+  type: select
+  proxies:
+  - 🚀 节点选择
+  - 🎯 全球直连
+  use:
+  - Airport
+- name: 🎥 奈飞视频
+  type: url-test
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+  use:
+  - Airport
+  filter: (新加坡|坡|狮城|SG|Singapore|🇸🇬)
+- name: 🎵 Tik Tok
+  type: url-test
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+  use:
+  - Airport
+  filter: (日本|川日|东京|大阪|JP|Japan|🇯🇵)
+- name: 🖥️ Google TV
+  type: url-test
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+  use:
+  - Airport
+  filter: (cn|tw|TW|台湾|台|Taiwan)
+- name: 🥽 MetaQuest
+  type: select
+  proxies:
+  - 🚀 节点选择
+  - 🎯 全球直连
+  - ♻️ 自动选择
+  - 🎥 奈飞视频
+  - 🖥️ Google TV
+  - 🎵 Tik Tok
+  use:
+  - Airport
+- name: 📺 Emby
+  type: select
+  proxies:
+  - 🚀 节点选择
+  - ♻️ 自动选择
+  - 🎯 全球直连
+  - 🎥 奈飞视频
+  - 🖥️ Google TV
+  - 🎵 Tik Tok
+  - 🥽 MetaQuest
+  use:
+  - Airport
+  filter: (emby|🇭🇰 福利|0\.1x)
+- name: 📢 谷歌FCM
+  type: select
+  proxies:
+  - 🚀 节点选择
+  - 🎯 全球直连
+  - ♻️ 自动选择
+  - 🎥 奈飞视频
+  - 🖥️ Google TV
+  - 🎵 Tik Tok
+  - 🥽 MetaQuest
+  use:
+  - Airport
+- name: 🐟 漏网之鱼
+  type: select
+  proxies:
+  - 🚀 节点选择
+  - 🎯 全球直连
+  - ♻️ 自动选择
+  - 🎥 奈飞视频
+  - 🖥️ Google TV
+  - 🎵 Tik Tok
+  - 🥽 MetaQuest
+  use:
+  - Airport
+- name: 🎯 全球直连
+  type: select
+  proxies:
+  - DIRECT
+  - 🚀 节点选择
+  - ♻️ 自动选择
+- name: 🛑 全球拦截
+  type: select
+  proxies:
+  - REJECT
+  - DIRECT
+- name: 🍃 应用净化
+  type: select
+  proxies:
+  - REJECT
+  - DIRECT
+rule-providers:
+  custom-cn:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/ssfjn/ssfjn-opclash-ruleset-custom_proxy_group/main/generated/custom-cn.list
+    path: ./rule_provider/ssfjn-custom-cn.list
+    interval: 86400
+  lan:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/LocalAreaNetwork.list
+    path: ./rule_provider/lan.list
+    interval: 86400
+  unban:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/UnBan.list
+    path: ./rule_provider/unban.list
+    interval: 86400
+  ban-ad:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/BanAD.list
+    path: ./rule_provider/ban-ad.list
+    interval: 86400
+  ban-program:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/BanProgramAD.list
+    path: ./rule_provider/ban-program.list
+    interval: 86400
+  taiwan:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/ssfjn/ssfjn-opclash-ruleset-custom_proxy_group/main/generated/taiwan.list
+    path: ./rule_provider/ssfjn-taiwan.list
+    interval: 86400
+  meta:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/ssfjn/ssfjn-opclash-ruleset-custom_proxy_group/main/generated/metaquest.list
+    path: ./rule_provider/ssfjn-metaquest.list
+    interval: 86400
+  non-hk:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/ssfjn/ssfjn-opclash-ruleset-custom_proxy_group/main/generated/non-hk.list
+    path: ./rule_provider/ssfjn-non-hk.list
+    interval: 86400
+  fcm:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/GoogleFCM.list
+    path: ./rule_provider/fcm.list
+    interval: 86400
+  google-cn:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/GoogleCN.list
+    path: ./rule_provider/google-cn.list
+    interval: 86400
+  steam-cn:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/SteamCN.list
+    path: ./rule_provider/steam-cn.list
+    interval: 86400
+  emby:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/ssfjn/ssfjn-opclash-ruleset-custom_proxy_group/main/generated/emby.list
+    path: ./rule_provider/ssfjn-emby.list
+    interval: 86400
+  spotify:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Spotify/Spotify.list
+    path: ./rule_provider/spotify.list
+    interval: 86400
+  openai:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/OpenAI/OpenAI.list
+    path: ./rule_provider/openai.list
+    interval: 86400
+  custom-overseas:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/ssfjn/ssfjn-opclash-ruleset-custom_proxy_group/main/generated/custom-overseas.list
+    path: ./rule_provider/ssfjn-custom-overseas.list
+    interval: 86400
+  xbox:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Xbox.list
+    path: ./rule_provider/xbox.list
+    interval: 86400
+  netflix:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Netflix.list
+    path: ./rule_provider/netflix.list
+    interval: 86400
+  tiktok:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/TikTok/TikTok.list
+    path: ./rule_provider/tiktok.list
+    interval: 86400
+  microsoft:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Microsoft.list
+    path: ./rule_provider/microsoft.list
+    interval: 86400
+  apple:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Apple.list
+    path: ./rule_provider/apple.list
+    interval: 86400
+  telegram:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Telegram.list
+    path: ./rule_provider/telegram.list
+    interval: 86400
+  media:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyMedia.list
+    path: ./rule_provider/media.list
+    interval: 86400
+  proxy-lite:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyLite.list
+    path: ./rule_provider/proxy-lite.list
+    interval: 86400
+  china-domain:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ChinaDomain.list
+    path: ./rule_provider/china-domain.list
+    interval: 86400
+  china-ip:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ChinaCompanyIp.list
+    path: ./rule_provider/china-ip.list
+    interval: 86400
+rules:
+- RULE-SET,custom-cn,🎯 全球直连
+- RULE-SET,lan,🎯 全球直连
+- RULE-SET,unban,🎯 全球直连
+- RULE-SET,ban-ad,🛑 全球拦截
+- RULE-SET,ban-program,🍃 应用净化
+- RULE-SET,taiwan,🖥️ Google TV
+- RULE-SET,meta,🥽 MetaQuest
+- RULE-SET,non-hk,🎥 奈飞视频
+- RULE-SET,fcm,📢 谷歌FCM
+- RULE-SET,google-cn,🎯 全球直连
+- RULE-SET,steam-cn,🎯 全球直连
+- RULE-SET,emby,📺 Emby
+- RULE-SET,spotify,🎥 奈飞视频
+- RULE-SET,openai,🎥 奈飞视频
+- RULE-SET,custom-overseas,🌍 国外媒体
+- RULE-SET,xbox,🥽 MetaQuest
+- RULE-SET,netflix,🎥 奈飞视频
+- RULE-SET,tiktok,🎵 Tik Tok
+- RULE-SET,microsoft,Ⓜ️ 微软服务
+- RULE-SET,apple,🍎 苹果服务
+- RULE-SET,telegram,📲 电报信息
+- RULE-SET,media,🌍 国外媒体
+- RULE-SET,proxy-lite,🚀 节点选择
+- RULE-SET,china-domain,🎯 全球直连
+- RULE-SET,china-ip,🎯 全球直连
+- GEOIP,CN,🎯 全球直连
+- MATCH,🐟 漏网之鱼
