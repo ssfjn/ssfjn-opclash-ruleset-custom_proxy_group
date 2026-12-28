@@ -1,0 +1,51 @@
+name: Generate Clash Party override
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["Publish CMFA and Clash Party"]
+    branches: [main]
+    types: [completed]
+  push:
+    branches: [main]
+    paths:
+      - scripts/generate_party_override.py
+      - override_tests/**
+      - .github/workflows/generate-party-override.yml
+permissions:
+  contents: write
+concurrency:
+  group: party-override-main
+  cancel-in-progress: false
+jobs:
+  override:
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: main
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065b
+        with:
+          python-version: '3.12'
+      - name: Generate override and example merge
+        run: |
+          python -m pip install -r requirements.txt
+          python -m unittest discover -s override_tests -v
+          python -m scripts.generate_party_override --out "$RUNNER_TEMP/party"
+      - name: Validate merged configuration
+        run: |
+          cd "$RUNNER_TEMP/party"
+          curl -fsSL --retry 3 -o core.gz https://github.com/MetaCubeX/mihomo/releases/download/v1.19.34/mihomo-linux-amd64-compatible-v1.19.34.gz
+          echo "2763f5b414527f7baf6dc57e3f82f3ab561eedf34bfd7c2f2cde1f7e592efe06  core.gz" | sha256sum -c -
+          gzip -dc core.gz > mihomo
+          chmod +x mihomo
+          mkdir home
+          ./mihomo -t -d "$PWD/home" -f "$PWD/override-test.yaml"
+      - name: Commit only the override
+        run: |
+          cp "$RUNNER_TEMP/party/ClashParty-Override.yaml" .
+          git add -- ClashParty-Override.yaml
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh Clash Party routing override'
+          git push origin HEAD:main

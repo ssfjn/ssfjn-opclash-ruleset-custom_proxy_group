@@ -41,3 +41,19 @@
 python -m unittest discover -s client_tests -v
 python -m scripts.generate_clients --out ../client-build
 ~~~
+
+## Clash Party 另一种用法：机场主订阅显示套餐用量
+
+适用于直接提供 proxies 节点列表的 Clash/Mihomo 机场订阅。仅提供 proxy-providers 或纯节点链接的订阅请继续用上方主配置方案。两种方式选一种即可。
+
+1. 在订阅管理中添加机场原始 Clash 订阅，或使用已有的机场订阅。流量卡片由机场返回的 Subscription-Userinfo 响应头提供。若机场没有返回相应字段，覆写无法补出流量或到期日。
+2. 在「覆写」页面导入以下公开地址，确认文件类型为 YAML，关闭全局启用。切勿在这个输入框粘贴私人链接。
+
+   https://raw.githubusercontent.com/ssfjn/ssfjn-opclash-ruleset-custom_proxy_group/main/ClashParty-Override.yaml
+
+3. 在机场主订阅右上角「… → 编辑信息 → 覆写」选择刚导入的远程覆写。只给目标机场绑定，不要叠加 Private-Airport 或其他修改策略组的覆写。保存并应用前先备份当前设置。
+4. 给机场主订阅开启自动更新，例如每 60 分钟刷新节点和套餐信息。规则文件按 86400 秒更新。修改 INI 策略组或顺序后，在覆写页刷新远程文件并重新应用，机场主订阅的更新开关不保证同步覆写。
+
+此文件是 Clash Party 专用补丁，不能单独导入为主订阅。它保留机场节点和本地网络设置，替换策略组、分流规则及规则提供者。使用 include-all-proxies 筛选内嵌节点，机场原有的分流策略会被替换。解除绑定、保存并重新应用即可恢复机场原始策略。节点名应与分组筛选条件匹配，且不能与组名重名。
+
+客户端工作流成功后，Generate Clash Party override 从已经发布的桌面 YAML 单独生成覆写。验证失败保留上一版。也可手动运行。
