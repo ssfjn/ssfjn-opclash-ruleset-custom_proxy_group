@@ -2,6 +2,10 @@
 不需要太多的规则，用了ACL4SSR的默认配置加上了奈飞（选定新加坡节点走自动测速匹配规则）、Tik Tok MetaQuest以及一些个人零散需要用到的网址
 仅供自用，如果需求一致，可以直接拿取
 
+## 手机和电脑
+
+[CMFA 安卓版与 Clash Party Windows / macOS 版下载、订阅及本地机场设置](CLIENTS.md)
+
 ## OpenClash 原生配置
 
 生成器读取 `ssfjn-opclash-ruleset-custom_proxy_group.ini` 和从 `OpenClash-Custom-20261203.yaml` 派生的脱敏模板。生成文件为 `OpenClash-Custom.yaml`。DNS 和 TUN 仍由 OpenClash 管理，路由器原有的 DNS 与 AdGuard Home 设置继续在 OpenClash 中维护。

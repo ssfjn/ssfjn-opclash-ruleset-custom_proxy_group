@@ -1,6 +1,11 @@
 name: Publish CMFA and Clash Party
 on:
   workflow_dispatch:
+    inputs:
+      mac_test:
+        description: Test only on macOS without publishing
+        type: boolean
+        default: false
   workflow_run:
     workflows: ["Generate OpenClash YAML"]
     branches: [main]
@@ -9,13 +14,13 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: native-clients-main
+  group: native-clients-${{ inputs.mac_test && 'mac' || 'main' }}
   cancel-in-progress: false
 
 jobs:
   clients:
     if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository))
-    runs-on: macos-15
+    runs-on: ${{ inputs.mac_test && 'macos-15-intel' || 'ubuntu-24.04' }}
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -30,16 +35,17 @@ jobs:
           python -m pip install -r requirements.txt
           python -m unittest discover -s client_tests -v
           python -m scripts.generate_clients --out "$RUNNER_TEMP/clients"
-      - name: Validate with macOS Mihomo
+      - name: Validate with Mihomo
         run: |
           cd "$RUNNER_TEMP/clients"
-          case "$(uname -m)" in
-            arm64) arch=arm64; digest=1a7a20eca63fbbaec90137717465bfde488d0db2a3a79b8fadebf9b2545b6e4c ;;
-            x86_64) arch=amd64-compatible; digest=703bceaa494732fa456f47e6ac2f06bf0bc5593d4c927d5f61e10f1a31039c37 ;;
+          case "$(uname -s)-$(uname -m)" in
+            Linux-x86_64) arch=linux-amd64-compatible; digest=2763f5b414527f7baf6dc57e3f82f3ab561eedf34bfd7c2f2cde1f7e592efe06 ;;
+            Darwin-arm64) arch=darwin-arm64; digest=1a7a20eca63fbbaec90137717465bfde488d0db2a3a79b8fadebf9b2545b6e4c ;;
+            Darwin-x86_64) arch=darwin-amd64-compatible; digest=703bceaa494732fa456f47e6ac2f06bf0bc5593d4c927d5f61e10f1a31039c37 ;;
             *) exit 1 ;;
           esac
-          echo "Testing macOS $arch"
-          curl -fsSL --retry 3 -o core.gz "https://github.com/MetaCubeX/mihomo/releases/download/v1.19.34/mihomo-darwin-$arch-v1.19.34.gz"
+          echo "Testing $arch"
+          curl -fsSL --retry 3 -o core.gz "https://github.com/MetaCubeX/mihomo/releases/download/v1.19.34/mihomo-$arch-v1.19.34.gz"
           echo "$digest  core.gz" | shasum -a 256 -c -
           gzip -dc core.gz > mihomo
           chmod +x mihomo
@@ -53,6 +59,7 @@ jobs:
             fi
           done
       - name: Publish only client files
+        if: ${{ !inputs.mac_test }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
