@@ -160,7 +160,7 @@ rule-providers:
     type: http
     behavior: classical
     format: text
-    url: https://raw.githubusercontent.com/ssfjn/ssfjn-opclash-ruleset-custom_proxy_group/main/generated/a9b93f05b0491ad1518a32bb.list
+    url: https://raw.githubusercontent.com/ssfjn/ssfjn-opclash-ruleset-custom_proxy_group/main/generated/da478dfe91952969584d9239.list
     path: ./rule_provider/custom-cn.list
     interval: 86400
   lan:
