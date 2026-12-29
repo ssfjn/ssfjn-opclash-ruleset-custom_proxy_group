@@ -3,7 +3,9 @@
 <https://ssfjn.github.io/ssfjn-opclash-ruleset-custom_proxy_group/>
 
 个人自用的分流代理规则集
+
 不需要太多的规则，用了ACL4SSR的默认配置加上了奈飞（选定新加坡节点走自动测速匹配规则）、Tik Tok MetaQuest以及一些个人零散需要用到的网址
+
 目前已经适配OpenClash、Clash Party、Clash Mi、Clash Meta for Android 等Clash软件，实现一些自动化功能：机场订阅链接输入，自动生成yaml文件
 
 ## 各平台配置
