@@ -8,11 +8,6 @@
 
 目前已经适配OpenClash、Clash Party、Clash Mi、Clash Meta for Android 等Clash系软件，实现一些自动化功能：机场订阅链接输入，自动生成yaml文件
 
-## [下载最新 YAML 发行版](https://github.com/ssfjn/ssfjn-opclash-ruleset-custom_proxy_group/releases/latest)
-[通用 Mihomo 版](https://github.com/ssfjn/ssfjn-opclash-ruleset-custom_proxy_group/releases/latest/download/ClashMeta-Custom.yaml) · [OpenClash 路由器版](https://github.com/ssfjn/ssfjn-opclash-ruleset-custom_proxy_group/releases/latest/download/OpenClash-Custom.yaml)
-任选一份下载，在本地把 `https://subscription.invalid/replace-locally` 替换为自己的机场 Clash 订阅链接，用英文双引号包住完整地址，保存后从文件导入。不要分享填好订阅的 YAML。请勿把下载地址直接用作私人订阅。
-规则更新并通过验证后，配置或固定规则列表有变化才会发布新版。使用本地文件时，策略组和规则顺序的变更需要重新下载导入。
-
 ## 各平台配置
 
 | 客户端 | 配置文件 | 使用说明 |
@@ -24,6 +19,16 @@
 | Clash Party · 备用方案 | [主配置](https://raw.githubusercontent.com/ssfjn/ssfjn-opclash-ruleset-custom_proxy_group/main/multi-platform-yaml-automation/ClashParty-Custom.yaml) · [本地覆写示例](https://raw.githubusercontent.com/ssfjn/ssfjn-opclash-ruleset-custom_proxy_group/main/multi-platform-yaml-automation/ClashParty-Airport.example.yaml) | [本地填写机场链接](automation/docs/CLIENTS.md) |
 
 所有平台文件集中在 [multi-platform-yaml-automation](multi-platform-yaml-automation/) 中。旧订阅或覆写地址请在 `/main/` 后加上 `multi-platform-yaml-automation/`，文件名保持不变。私人机场地址和规则列表地址无需调整。
+
+## [下载最新 YAML 发行版](https://github.com/ssfjn/ssfjn-opclash-ruleset-custom_proxy_group/releases/latest)
+
+[通用 Mihomo 版](https://github.com/ssfjn/ssfjn-opclash-ruleset-custom_proxy_group/releases/latest/download/ClashMeta-Custom.yaml) · [OpenClash 路由器版](https://github.com/ssfjn/ssfjn-opclash-ruleset-custom_proxy_group/releases/latest/download/OpenClash-Custom.yaml)
+
+任选一份下载，在本地把 `https://subscription.invalid/replace-locally` 替换为自己的机场 Clash 订阅链接，用英文双引号包住完整地址，保存后从文件导入。不要分享填好订阅的 YAML。请勿把下载地址直接用作私人订阅。
+
+规则更新并通过验证后，配置或固定规则列表有变化才会发布新版。使用本地文件时，策略组和规则顺序的变更需要重新下载导入。
+
+
 
 ## OpenClash 原生配置
 
