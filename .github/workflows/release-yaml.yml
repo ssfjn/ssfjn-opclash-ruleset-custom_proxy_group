@@ -1,0 +1,75 @@
+name: Release public YAML
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["Publish CMFA and Clash Party"]
+    branches: [main]
+    types: [completed]
+permissions:
+  contents: write
+concurrency:
+  group: release-public-yaml
+  cancel-in-progress: false
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'workflow_run' && github.event.workflow_run.head_repository.full_name == github.repository))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      DIR: multi-platform-yaml-automation
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065b
+        with:
+          python-version: '3.12'
+      - name: Check placeholders and skip identical releases
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python -m pip install -r automation/requirements.txt
+          digest=$(python -m automation.scripts.release_yaml)
+          previous=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '[.[] | select(.draft == false and (.tag_name | startswith("yaml-")))][0].body // ""')
+          if [[ "$previous" == *"yaml-sha256:$digest"* ]]; then
+            echo "Already released"
+            exit 0
+          fi
+          echo "digest=$digest" >> "$GITHUB_OUTPUT"
+      - name: Validate both public assets with Mihomo
+        if: steps.check.outputs.digest != ''
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 -o core.gz https://github.com/MetaCubeX/mihomo/releases/download/v1.19.34/mihomo-linux-amd64-compatible-v1.19.34.gz
+          echo "2763f5b414527f7baf6dc57e3f82f3ab561eedf34bfd7c2f2cde1f7e592efe06  core.gz" | sha256sum -c -
+          gzip -dc core.gz > mihomo
+          chmod +x mihomo
+          mkdir home
+          curl -fsSL --retry 3 -o home/ASN.mmdb https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/GeoLite2-ASN.mmdb
+          for name in OpenClash-Custom.yaml ClashMeta-Custom.yaml; do
+            ./mihomo -t -d "$PWD/home" -f "$GITHUB_WORKSPACE/$DIR/$name"
+          done
+      - name: Publish verified files
+        if: steps.check.outputs.digest != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DIGEST: ${{ steps.check.outputs.digest }}
+        run: |
+          commit=$(git rev-parse HEAD)
+          test "$commit" = "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)"
+          tag="yaml-$(date -u +%Y%m%d)-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          cat > "$RUNNER_TEMP/notes.md" <<'EOF'
+          **下载下方 Assets 中的一份 YAML 即可。**
+
+          - ClashMeta-Custom.yaml 适合支持 Mihomo 代理集合的客户端，默认关闭局域网共享。
+          - OpenClash-Custom.yaml 适合 OpenClash 路由器，默认允许局域网访问。
+
+          用本地编辑器将 `proxy-providers → Airport → url` 中的 `https://subscription.invalid/replace-locally` 换成自己的机场 Clash 订阅地址，建议用英文双引号包住完整地址。保存后从文件导入。请勿上传或分享填好地址的文件。
+
+          节点和已引用的远程列表可自动刷新。策略组或匹配顺序变化时请下载新版。历史版本仍可能读取最新远程列表。
+          EOF
+          echo "<!-- yaml-sha256:$DIGEST -->" >> "$RUNNER_TEMP/notes.md"
+          gh release create "$tag" --draft --target "$commit" --title "多端分流 YAML · $tag" --notes-file "$RUNNER_TEMP/notes.md" "$DIR/OpenClash-Custom.yaml" "$DIR/ClashMeta-Custom.yaml"
+          gh release edit "$tag" --draft=false --latest
