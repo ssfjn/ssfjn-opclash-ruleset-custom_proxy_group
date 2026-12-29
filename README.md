@@ -1,3 +1,7 @@
+**CMFA 安卓离线 YAML 生成器**
+
+<https://ssfjn.github.io/ssfjn-opclash-ruleset-custom_proxy_group/>
+
 个人自用的分流代理规则集
 不需要太多的规则，用了ACL4SSR的默认配置加上了奈飞（选定新加坡节点走自动测速匹配规则）、Tik Tok MetaQuest以及一些个人零散需要用到的网址
 仅供自用，如果需求一致，可以直接拿取
