@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-__HASH__'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>CMFA 配置生成器 · SSFJN</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;max-width:660px;padding:5vh 18px;color:#182d39;background:linear-gradient(150deg,#def4ef,transparent 55%),#f3f6fa;min-height:100vh;font:16px/1.65 system-ui,sans-serif}
+header,section,label{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{font:bold 15px monospace;letter-spacing:2px}
+a{color:#006961;letter-spacing:0;font:600 14px system-ui;text-underline-offset:4px}
+main{background:white;padding:clamp(20px,5vw,38px);border:1px solid #dde7eb;border-radius:24px;margin:28px 0;box-shadow:0 15px 44px #1637430d}
+h1{font-size:clamp(24px,6vw,34px);margin:0;letter-spacing:-1px}
+p,li,footer{color:#516575;font-size:14px}
+p{margin:5px 0 24px}
+label,h2{font-size:16px;font-weight:650}
+button,input{font:inherit;border:0;border-radius:12px}
+button{cursor:pointer;background:none;color:#006961;padding:6px;font-size:14px}
+input{min-width:0;width:100%;padding:14px;background:#f4f7fa;border:1px solid #cddde2}
+#save{background:#006e65;color:white;width:100%;font-weight:bold;font-size:16px;padding:15px;margin-top:16px}
+#save:hover{background:#005c56}
+output{display:block;font-size:14px;color:#006961;margin-top:10px}
+output.error{color:#a62816}
+section{margin-top:24px;padding-top:18px;border-top:1px solid #e5ecef;font-size:13px;color:#516575;text-align:center}
+b{display:block;color:#193845;font-size:17px}
+ol{padding-left:22px}
+li{margin:7px 0}
+footer{font-size:12px}
+</style>
+</head>
+<body>
+<header>SSFJN / ANDROID <a download="CMFA-Offline.html" href="./CMFA-Offline.html">下载离线版 ↓</a></header>
+<main>
+<h1>CMFA 配置生成器</h1>
+<p>将机场订阅和自定义分流合并为一份 YAML。链接仅在当前浏览器中处理。</p>
+<label for="url">机场订阅地址 <button id="clear" type="button">清空</button></label>
+<input id="url" type="password" placeholder="https://…" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="16384">
+<button id="save" type="button">生成并下载 YAML ↓</button>
+<output id="msg" role="status"></output>
+<section><span><b>1 小时</b>节点更新</span><span><b>24 小时</b>规则更新</span><span><b>5 分钟</b>节点测速</span></section>
+</main>
+<h2>在 Clash Meta for Android 中使用</h2>
+<ol>
+<li>可先下载离线版，用浏览器打开 HTML 后断网生成。</li>
+<li>进入「配置」→「＋」→「从文件导入」，选择 SSFJN-CMFA.yaml。保留原机场订阅用于查看流量和到期时间。</li>
+<li>联网启用新配置后，内核会向机场获取节点，并更新远程规则。策略组或规则顺序变化时，请用最新网页重新生成并导入。</li>
+</ol>
+<p>生成文件含完整订阅地址，请勿分享或同步到云盘。导入成功后可删除下载的 YAML。</p>
+<footer>SSFJN · 模板版本 __VERSION__</footer>
+<script>
+'use strict';
+const template = __TEMPLATE__;
+const input = document.getElementById('url');
+const msg = document.getElementById('msg');
+function clearInput(){input.value='';msg.textContent=''}
+window.addEventListener('pageshow',clearInput);
+window.addEventListener('pagehide',clearInput);
+document.getElementById('clear').onclick=()=>{clearInput();input.focus()};
+document.getElementById('save').onclick=()=>{
+  const value=input.value.trim();
+  try{
+    const parsed=new URL(value);
+    if(!/^https:\/\/[^/]/i.test(value)||parsed.username||parsed.password||/[\s\\\x00-\x1f\x7f-\x9f]/u.test(value)||value.includes('#')||parsed.hostname.endsWith('.invalid'))throw Error();
+  }catch{
+    msg.className='error';
+    msg.textContent='请粘贴有效的 HTTPS 订阅链接，不含空格、账号密码或 # 片段。';
+    return;
+  }
+  const yaml=template.replace('https://subscription.invalid/replace-locally',()=>JSON.stringify(value));
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob([yaml],{type:'application/octet-stream'}));
+  link.download='SSFJN-CMFA.yaml';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(()=>URL.revokeObjectURL(link.href),60000);
+  clearInput();
+  msg.className='';
+  msg.textContent='已请求下载，请在下载目录中确认文件。';
+};
+</script>
+</body>
+</html>
