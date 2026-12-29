@@ -1,4 +1,4 @@
-**CMFA 安卓离线 YAML 生成器**
+**机场订阅自动转换分流规则离线 YAML 生成器**
 
 <https://ssfjn.github.io/ssfjn-opclash-ruleset-custom_proxy_group/>
 
