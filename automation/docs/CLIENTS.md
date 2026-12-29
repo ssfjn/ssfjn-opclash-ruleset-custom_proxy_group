@@ -21,7 +21,7 @@
    https://raw.githubusercontent.com/ssfjn/ssfjn-opclash-ruleset-custom_proxy_group/main/multi-platform-yaml-automation/ClashParty-Custom.yaml
 
 2. 下载 [本地覆写示例](https://raw.githubusercontent.com/ssfjn/ssfjn-opclash-ruleset-custom_proxy_group/main/multi-platform-yaml-automation/ClashParty-Airport.example.yaml)，另存为 Airport.local.yaml。在本地将占位地址替换成自己的机场地址。仅替换 URL，保留双引号。不要用远程 URL 订阅这份覆写文件。
-3. 打开「覆写」，导入刚保存的本地 YAML。回到「订阅管理」，目标订阅右上角「…」→「编辑信息」→「覆写」，只给这一个订阅关联该文件。不要全局启用。桌面端使用普通 YAML，不加 OpenClash 的 [YAML] 段头。
+3. 打开「覆写」，导入刚保存的本地 YAML。回到「订阅管理」，目标订阅右上角「…」→「编辑信息」→「覆写」，只给这一个订阅关联该文件。**保持「全局启用」关闭**，避免影响其他订阅。桌面端使用普通 YAML，不加 OpenClash 的 [YAML] 段头。
 4. 保存并应用后查看 Airport 的节点，更新一次主订阅并检查节点是否仍能刷新。若客户端在导入阶段就拒绝占位地址，可先下载桌面主配置，在本地替换地址，再按本地配置导入。此时主配置需手动更新。
 
 参考 [Clash Party 官方覆写说明](https://clashparty.org/docs/guide/override) 和 [YAML 合并规则](https://clashparty.org/docs/guide/override/yaml)。
@@ -47,7 +47,7 @@ python -m automation.scripts.generate_clients --out ../client-build
 适用于直接提供 proxies 节点列表的 Clash/Mihomo 机场订阅。仅提供 proxy-providers 或纯节点链接的订阅请继续用上方主配置方案。两种方式选一种即可。
 
 1. 在订阅管理中添加机场原始 Clash 订阅，或使用已有的机场订阅。流量卡片由机场返回的 Subscription-Userinfo 响应头提供。若机场没有返回相应字段，覆写无法补出流量或到期日。
-2. 在「覆写」页面导入以下公开地址，确认文件类型为 YAML，关闭全局启用。切勿在这个输入框粘贴私人链接。
+2. 在「覆写」页面导入以下公开地址，确认文件类型为 YAML。**「全局启用」保持关闭即可。** 完成第 3 步的单独绑定后，这份覆写就会对目标订阅生效。打开此开关会让其他订阅也套用同一套分流规则。切勿在这个输入框粘贴私人链接。
 
    https://raw.githubusercontent.com/ssfjn/ssfjn-opclash-ruleset-custom_proxy_group/main/multi-platform-yaml-automation/ClashParty-Override.yaml
 
