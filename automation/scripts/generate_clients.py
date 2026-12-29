@@ -5,7 +5,7 @@ from pathlib import Path
 from urllib.parse import unquote
 import yaml
 
-from scripts import generate_yaml as core
+from automation.scripts import generate_yaml as core
 
 # A nonempty classical list whose regex cannot match any string, even "".
 EMPTY = "DOMAIN-REGEX,^a^"
@@ -21,7 +21,7 @@ def active(data):
 
 
 def build(read=core.source_bytes, ini=core.INI):
-    base = yaml.safe_load((core.ROOT / "templates/base.yaml").read_bytes())
+    base = yaml.safe_load((core.ROOT / "automation/templates/base.yaml").read_bytes())
     known = {core.public_source(v["url"]): k for k, v in base["rule-providers"].items() if k in FILES}
     fixed, snapshots = {}, {}
 

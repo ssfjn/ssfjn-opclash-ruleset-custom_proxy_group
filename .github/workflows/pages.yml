@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['web/**', 'multi-platform-yaml-automation/ClashMeta-Custom.yaml', '.github/workflows/pages.yml']
+    paths: ['automation/web/**', 'multi-platform-yaml-automation/ClashMeta-Custom.yaml', '.github/workflows/pages.yml']
   workflow_run:
     workflows: ['Publish CMFA and Clash Party']
     branches: [main]
@@ -27,7 +27,7 @@ jobs:
         with:
           ref: main
           persist-credentials: false
-      - run: node web/build.mjs
+      - run: node automation/web/build.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

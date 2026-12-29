@@ -35,11 +35,11 @@
 
 ## 开发验证
 
-在仓库根目录使用 Python 3.12 和 requirements.txt 依赖运行以下命令。输出放到仓库外的临时目录。probe.yaml 只供测试，不能作为订阅。
+在仓库根目录使用 Python 3.12 和 automation/requirements.txt 依赖运行以下命令。输出放到仓库外的临时目录。probe.yaml 只供测试，不能作为订阅。
 
 ~~~sh
-python -m unittest discover -s client_tests -v
-python -m scripts.generate_clients --out ../client-build
+python -m unittest discover -s automation/client_tests -v
+python -m automation.scripts.generate_clients --out ../client-build
 ~~~
 
 ## Clash Party 另一种用法：机场主订阅显示套餐用量

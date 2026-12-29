@@ -3,8 +3,8 @@ from copy import deepcopy
 from pathlib import Path
 import yaml
 
-from scripts.generate_clients import DESKTOP
-from scripts.generate_yaml import ROOT, ConfigError, reject_private_fields, write_yaml
+from automation.scripts.generate_clients import DESKTOP
+from automation.scripts.generate_yaml import ROOT, ConfigError, reject_private_fields, write_yaml
 
 OUTPUT = "ClashParty-Override.yaml"
 

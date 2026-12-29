@@ -7,10 +7,10 @@
 | 客户端 | 配置文件 | 使用说明 |
 | --- | --- | --- |
 | OpenClash | [主配置](https://raw.githubusercontent.com/ssfjn/ssfjn-opclash-ruleset-custom_proxy_group/main/multi-platform-yaml-automation/OpenClash-Custom.yaml) | 搭配路由器本地覆写 |
-| Clash Party · Windows / macOS | [远程覆写](https://raw.githubusercontent.com/ssfjn/ssfjn-opclash-ruleset-custom_proxy_group/main/multi-platform-yaml-automation/ClashParty-Override.yaml) | [保留机场订阅和流量信息](CLIENTS.md) |
-| Clash Mi · Android / iOS | [远程覆写](https://raw.githubusercontent.com/ssfjn/ssfjn-opclash-ruleset-custom_proxy_group/main/multi-platform-yaml-automation/ClashMi-Override.yaml) | [绑定到指定订阅](CLASHMI.md) |
+| Clash Party · Windows / macOS | [远程覆写](https://raw.githubusercontent.com/ssfjn/ssfjn-opclash-ruleset-custom_proxy_group/main/multi-platform-yaml-automation/ClashParty-Override.yaml) | [保留机场订阅和流量信息](automation/docs/CLIENTS.md) |
+| Clash Mi · Android / iOS | [远程覆写](https://raw.githubusercontent.com/ssfjn/ssfjn-opclash-ruleset-custom_proxy_group/main/multi-platform-yaml-automation/ClashMi-Override.yaml) | [绑定到指定订阅](automation/docs/CLASHMI.md) |
 | Clash Meta for Android | [本地模板](https://raw.githubusercontent.com/ssfjn/ssfjn-opclash-ruleset-custom_proxy_group/main/multi-platform-yaml-automation/ClashMeta-Custom.yaml) | [打开离线生成器](https://ssfjn.github.io/ssfjn-opclash-ruleset-custom_proxy_group/) |
-| Clash Party · 备用方案 | [主配置](https://raw.githubusercontent.com/ssfjn/ssfjn-opclash-ruleset-custom_proxy_group/main/multi-platform-yaml-automation/ClashParty-Custom.yaml) · [本地覆写示例](https://raw.githubusercontent.com/ssfjn/ssfjn-opclash-ruleset-custom_proxy_group/main/multi-platform-yaml-automation/ClashParty-Airport.example.yaml) | [本地填写机场链接](CLIENTS.md) |
+| Clash Party · 备用方案 | [主配置](https://raw.githubusercontent.com/ssfjn/ssfjn-opclash-ruleset-custom_proxy_group/main/multi-platform-yaml-automation/ClashParty-Custom.yaml) · [本地覆写示例](https://raw.githubusercontent.com/ssfjn/ssfjn-opclash-ruleset-custom_proxy_group/main/multi-platform-yaml-automation/ClashParty-Airport.example.yaml) | [本地填写机场链接](automation/docs/CLIENTS.md) |
 
 所有平台文件集中在 [multi-platform-yaml-automation](multi-platform-yaml-automation/) 中。旧订阅或覆写地址请在 `/main/` 后加上 `multi-platform-yaml-automation/`，文件名保持不变。私人机场地址和规则列表地址无需调整。
 
@@ -31,9 +31,9 @@
 需要 Python 3.12 和 Mihomo。请在仓库根目录运行。
 
 ```sh
-python -m pip install -r requirements.txt
-python -m unittest discover -s tests -v
-python scripts/generate_yaml.py --probe probe.yaml --output OpenClash-Custom.candidate.yaml
+python -m pip install -r automation/requirements.txt
+python -m unittest discover -s automation/tests -v
+python automation/scripts/generate_yaml.py --probe probe.yaml --output OpenClash-Custom.candidate.yaml
 mihomo -t -f probe.yaml
 mihomo -t -f OpenClash-Custom.candidate.yaml
 ```
@@ -62,6 +62,6 @@ ruby_map_edit "$CONFIG_FILE" "['proxy-providers']" "Airport" "['url']" 'https://
 
 基准仓库提交为 f66e55f。请勿直接订阅模板或测试样例。将工作流合入 main，首次手动运行。成功后订阅 [主配置](https://raw.githubusercontent.com/ssfjn/ssfjn-opclash-ruleset-custom_proxy_group/main/multi-platform-yaml-automation/OpenClash-Custom.yaml)，关闭第三方转换，保留原配置作为独立回退项。
 
-测试使用 tests/baseline.ini 固定历史输入，实际生成始终读取根目录 INI。probe.yaml 将文本和 YAML 规则转为内联条目，便于内核发现远程规则解析警告。MRS 只检查压缩头、类型和条目计数，未逐条验证。两次内核检查都需无警告。手工验证成功后才将候选文件更名为正式文件。公开配置继续引用动态上游，验证只覆盖构建当时的内容。
+测试使用 automation/tests/baseline.ini 固定历史输入，实际生成始终读取根目录 INI。probe.yaml 将文本和 YAML 规则转为内联条目，便于内核发现远程规则解析警告。MRS 只检查压缩头、类型和条目计数，未逐条验证。两次内核检查都需无警告。手工验证成功后才将候选文件更名为正式文件。公开配置继续引用动态上游，验证只覆盖构建当时的内容。
 
 请勿把真实订阅填入仓库内任何文件。路由器本地覆写模块应单独备份并限制访问。未在实机验证本地模块前请保留原配置。回滚时先停用新订阅的自动更新和新覆写模块，再切回原配置。

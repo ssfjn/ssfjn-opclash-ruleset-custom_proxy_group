@@ -1,6 +1,6 @@
 import unittest
 import yaml
-from scripts.generate_clashmi import convert, ROOT, PARTY
+from automation.scripts.generate_clashmi import convert, ROOT, PARTY
 
 
 class ClashMiTests(unittest.TestCase):

@@ -31,11 +31,11 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install dependencies
-        run: python -m pip install --requirement requirements.txt
+        run: python -m pip install --requirement automation/requirements.txt
       - name: Run tests and generate candidate
         run: |
-          python -m unittest discover -s tests -v
-          python scripts/generate_yaml.py --probe "$RUNNER_TEMP/probe.yaml" --output "$RUNNER_TEMP/OpenClash-Custom.yaml"
+          python -m unittest discover -s automation/tests -v
+          python automation/scripts/generate_yaml.py --probe "$RUNNER_TEMP/probe.yaml" --output "$RUNNER_TEMP/OpenClash-Custom.yaml"
       - name: Validate candidate with Mihomo
         shell: bash
         run: |

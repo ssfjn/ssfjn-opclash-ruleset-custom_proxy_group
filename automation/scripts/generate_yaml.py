@@ -14,7 +14,7 @@ from urllib.request import HTTPRedirectHandler, build_opener
 import yaml
 import zstandard
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 INI = ROOT / "ssfjn-opclash-ruleset-custom_proxy_group.ini"
 PLACEHOLDER = "https://subscription.invalid/replace-locally"
 REPOSITORY = "ssfjn/ssfjn-opclash-ruleset-custom_proxy_group"
@@ -474,7 +474,7 @@ def write_yaml(document, output):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--ini", type=Path, default=INI)
-    parser.add_argument("--template", type=Path, default=ROOT / "templates/base.yaml")
+    parser.add_argument("--template", type=Path, default=ROOT / "automation/templates/base.yaml")
     parser.add_argument("--output", type=Path, default=ROOT / "multi-platform-yaml-automation/OpenClash-Custom.yaml")
     parser.add_argument("--probe", type=Path, help="额外输出仅供内核检查的内联规则配置")
     parser.add_argument("--inline-local", action="store_true",

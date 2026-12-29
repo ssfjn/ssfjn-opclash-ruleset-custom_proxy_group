@@ -1,7 +1,7 @@
 """Generate a plain Mihomo mapping for Clash Mi Android and iOS."""
 import yaml
-from scripts.generate_yaml import ROOT, reject_private_fields, write_yaml
-from scripts.generate_party_override import OUTPUT as PARTY
+from automation.scripts.generate_yaml import ROOT, reject_private_fields, write_yaml
+from automation.scripts.generate_party_override import OUTPUT as PARTY
 
 OUTPUT = "ClashMi-Override.yaml"
 

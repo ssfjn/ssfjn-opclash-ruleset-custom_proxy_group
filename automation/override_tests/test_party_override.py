@@ -1,7 +1,7 @@
 import unittest
 from copy import deepcopy
 import yaml
-from scripts import generate_party_override as app
+from automation.scripts import generate_party_override as app
 
 
 class PartyOverrideTests(unittest.TestCase):

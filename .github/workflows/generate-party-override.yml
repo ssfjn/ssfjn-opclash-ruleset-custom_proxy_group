@@ -8,8 +8,8 @@ on:
   push:
     branches: [main]
     paths:
-      - scripts/generate_party_override.py
-      - override_tests/**
+      - automation/scripts/generate_party_override.py
+      - automation/override_tests/**
       - .github/workflows/generate-party-override.yml
 permissions:
   contents: write
@@ -30,9 +30,9 @@ jobs:
           python-version: '3.12'
       - name: Generate override and example merge
         run: |
-          python -m pip install -r requirements.txt
-          python -m unittest discover -s override_tests -v
-          python -m scripts.generate_party_override --out "$RUNNER_TEMP/party"
+          python -m pip install -r automation/requirements.txt
+          python -m unittest discover -s automation/override_tests -v
+          python -m automation.scripts.generate_party_override --out "$RUNNER_TEMP/party"
       - name: Validate merged configuration
         run: |
           cd "$RUNNER_TEMP/party"

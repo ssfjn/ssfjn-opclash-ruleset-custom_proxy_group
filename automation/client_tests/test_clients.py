@@ -2,15 +2,15 @@ import re
 import unittest
 import yaml
 
-from scripts import generate_clients as c
-from scripts import generate_yaml as g
+from automation.scripts import generate_clients as c
+from automation.scripts import generate_yaml as g
 
 
 class ClientTests(unittest.TestCase):
     def setUp(self):
-        self.base = yaml.safe_load((g.ROOT / "templates/base.yaml").read_bytes())
+        self.base = yaml.safe_load((g.ROOT / "automation/templates/base.yaml").read_bytes())
         self.urls = {k: g.public_source(v["url"]) for k, v in self.base["rule-providers"].items()}
-        self.ini = g.ROOT / "tests/baseline.ini"
+        self.ini = g.ROOT / "automation/tests/baseline.ini"
 
     def fixture(self, updates=None):
         def read(url):

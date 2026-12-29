@@ -9,12 +9,12 @@ from unittest.mock import patch
 import yaml
 import zstandard
 
-from scripts import generate_yaml as app
+from automation.scripts import generate_yaml as app
 
 
 class GenerationTests(unittest.TestCase):
     def setUp(self):
-        self.base = yaml.safe_load((app.ROOT / "templates/base.yaml").read_text("utf-8-sig"))
+        self.base = yaml.safe_load((app.ROOT / "automation/templates/base.yaml").read_text("utf-8-sig"))
         self.text = Path(__file__).with_name("baseline.ini").read_text("utf-8-sig")
 
     def generate(self, text, read_source=lambda _: b"DOMAIN-SUFFIX,example.org\n"):
@@ -170,7 +170,7 @@ class CompatibilityTests(unittest.TestCase):
                 app.rule_format(app.prepare_source(url, data, {})[1], url)
 
     def test_taiwan_restores_at_same_position(self):
-        base = yaml.safe_load((app.ROOT / "templates/base.yaml").read_bytes())
+        base = yaml.safe_load((app.ROOT / "automation/templates/base.yaml").read_bytes())
         ini = Path(__file__).with_name("baseline.ini")
         taiwan = app.public_source(base["rule-providers"]["taiwan"]["url"])
         for extra in ("", "DOMAIN-SUFFIX,tw.example"):
