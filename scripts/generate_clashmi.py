@@ -19,4 +19,4 @@ def convert(data):
 
 
 if __name__ == "__main__":
-    write_yaml(convert(yaml.safe_load((ROOT / PARTY).read_bytes())), ROOT / OUTPUT)
+    write_yaml(convert(yaml.safe_load((ROOT / "multi-platform-yaml-automation" / PARTY).read_bytes())), ROOT / "multi-platform-yaml-automation" / OUTPUT)

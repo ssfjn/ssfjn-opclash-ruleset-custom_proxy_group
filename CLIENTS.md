@@ -2,8 +2,8 @@
 
 | 设备 | 主配置 | 自动更新范围 |
 |---|---|---|
-| 安卓 CMFA | [下载 ClashMeta-Custom.yaml](https://raw.githubusercontent.com/ssfjn/ssfjn-opclash-ruleset-custom_proxy_group/main/ClashMeta-Custom.yaml) | 运行期间更新节点和已引用的规则。策略组或规则顺序改变后重新导入 |
-| Clash Party 桌面版 | [订阅 ClashParty-Custom.yaml](https://raw.githubusercontent.com/ssfjn/ssfjn-opclash-ruleset-custom_proxy_group/main/ClashParty-Custom.yaml) | 开启订阅自动更新后可同步主配置、节点和规则 |
+| 安卓 CMFA | [下载 ClashMeta-Custom.yaml](https://raw.githubusercontent.com/ssfjn/ssfjn-opclash-ruleset-custom_proxy_group/main/multi-platform-yaml-automation/ClashMeta-Custom.yaml) | 运行期间更新节点和已引用的规则。策略组或规则顺序改变后重新导入 |
+| Clash Party 桌面版 | [订阅 ClashParty-Custom.yaml](https://raw.githubusercontent.com/ssfjn/ssfjn-opclash-ruleset-custom_proxy_group/main/multi-platform-yaml-automation/ClashParty-Custom.yaml) | 开启订阅自动更新后可同步主配置、节点和规则 |
 
 两份文件都只含无效占位地址。每个人使用自己的、能返回 Mihomo 兼容节点的订阅。不要公开填入真链接的文件、日志或截图。手机和电脑均无需 Root、插件或第三方订阅转换。配置默认关闭局域网共享。应用内的网络设置可能覆盖 YAML。
 
@@ -18,9 +18,9 @@
 
 1. 在订阅管理中添加远程订阅，粘贴下面的链接，建议设置每日更新。先不切换。
 
-   https://raw.githubusercontent.com/ssfjn/ssfjn-opclash-ruleset-custom_proxy_group/main/ClashParty-Custom.yaml
+   https://raw.githubusercontent.com/ssfjn/ssfjn-opclash-ruleset-custom_proxy_group/main/multi-platform-yaml-automation/ClashParty-Custom.yaml
 
-2. 下载 [本地覆写示例](https://raw.githubusercontent.com/ssfjn/ssfjn-opclash-ruleset-custom_proxy_group/main/ClashParty-Airport.example.yaml)，另存为 Airport.local.yaml。在本地将占位地址替换成自己的机场地址。仅替换 URL，保留双引号。不要用远程 URL 订阅这份覆写文件。
+2. 下载 [本地覆写示例](https://raw.githubusercontent.com/ssfjn/ssfjn-opclash-ruleset-custom_proxy_group/main/multi-platform-yaml-automation/ClashParty-Airport.example.yaml)，另存为 Airport.local.yaml。在本地将占位地址替换成自己的机场地址。仅替换 URL，保留双引号。不要用远程 URL 订阅这份覆写文件。
 3. 打开「覆写」，导入刚保存的本地 YAML。回到「订阅管理」，目标订阅右上角「…」→「编辑信息」→「覆写」，只给这一个订阅关联该文件。不要全局启用。桌面端使用普通 YAML，不加 OpenClash 的 [YAML] 段头。
 4. 保存并应用后查看 Airport 的节点，更新一次主订阅并检查节点是否仍能刷新。若客户端在导入阶段就拒绝占位地址，可先下载桌面主配置，在本地替换地址，再按本地配置导入。此时主配置需手动更新。
 
@@ -49,7 +49,7 @@ python -m scripts.generate_clients --out ../client-build
 1. 在订阅管理中添加机场原始 Clash 订阅，或使用已有的机场订阅。流量卡片由机场返回的 Subscription-Userinfo 响应头提供。若机场没有返回相应字段，覆写无法补出流量或到期日。
 2. 在「覆写」页面导入以下公开地址，确认文件类型为 YAML，关闭全局启用。切勿在这个输入框粘贴私人链接。
 
-   https://raw.githubusercontent.com/ssfjn/ssfjn-opclash-ruleset-custom_proxy_group/main/ClashParty-Override.yaml
+   https://raw.githubusercontent.com/ssfjn/ssfjn-opclash-ruleset-custom_proxy_group/main/multi-platform-yaml-automation/ClashParty-Override.yaml
 
 3. 在机场主订阅右上角「… → 编辑信息 → 覆写」选择刚导入的远程覆写。只给目标机场绑定，不要叠加 Private-Airport 或其他修改策略组的覆写。保存并应用前先备份当前设置。
 4. 给机场主订阅开启自动更新，例如每 60 分钟刷新节点和套餐信息。规则文件按 86400 秒更新。修改 INI 策略组或顺序后，在覆写页刷新远程文件并重新应用，机场主订阅的更新开关不保证同步覆写。

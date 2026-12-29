@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import {createHash} from 'node:crypto';
 const read=file=>fs.readFileSync(file,'utf8').replaceAll('\r\n','\n');
-const yaml=read('ClashMeta-Custom.yaml');
+const yaml=read('multi-platform-yaml-automation/ClashMeta-Custom.yaml');
 const marker='https://subscription.invalid/replace-locally';
 if(yaml.split(marker).length!==2 || !yaml.includes('    url: '+marker+'\n'))throw Error('Unexpected provider placeholder');
 const hash=(text,encoding)=>createHash('sha256').update(text).digest(encoding);

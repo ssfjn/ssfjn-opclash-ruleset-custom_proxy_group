@@ -2,13 +2,21 @@
 不需要太多的规则，用了ACL4SSR的默认配置加上了奈飞（选定新加坡节点走自动测速匹配规则）、Tik Tok MetaQuest以及一些个人零散需要用到的网址
 仅供自用，如果需求一致，可以直接拿取
 
-## 手机和电脑
+## 各平台配置
 
-[CMFA 安卓版与 Clash Party Windows / macOS 版下载、订阅及本地机场设置](CLIENTS.md)
+| 客户端 | 配置文件 | 使用说明 |
+| --- | --- | --- |
+| OpenClash | [主配置](https://raw.githubusercontent.com/ssfjn/ssfjn-opclash-ruleset-custom_proxy_group/main/multi-platform-yaml-automation/OpenClash-Custom.yaml) | 搭配路由器本地覆写 |
+| Clash Party · Windows / macOS | [远程覆写](https://raw.githubusercontent.com/ssfjn/ssfjn-opclash-ruleset-custom_proxy_group/main/multi-platform-yaml-automation/ClashParty-Override.yaml) | [保留机场订阅和流量信息](CLIENTS.md) |
+| Clash Mi · Android / iOS | [远程覆写](https://raw.githubusercontent.com/ssfjn/ssfjn-opclash-ruleset-custom_proxy_group/main/multi-platform-yaml-automation/ClashMi-Override.yaml) | [绑定到指定订阅](CLASHMI.md) |
+| Clash Meta for Android | [本地模板](https://raw.githubusercontent.com/ssfjn/ssfjn-opclash-ruleset-custom_proxy_group/main/multi-platform-yaml-automation/ClashMeta-Custom.yaml) | [打开离线生成器](https://ssfjn.github.io/ssfjn-opclash-ruleset-custom_proxy_group/) |
+| Clash Party · 备用方案 | [主配置](https://raw.githubusercontent.com/ssfjn/ssfjn-opclash-ruleset-custom_proxy_group/main/multi-platform-yaml-automation/ClashParty-Custom.yaml) · [本地覆写示例](https://raw.githubusercontent.com/ssfjn/ssfjn-opclash-ruleset-custom_proxy_group/main/multi-platform-yaml-automation/ClashParty-Airport.example.yaml) | [本地填写机场链接](CLIENTS.md) |
+
+所有平台文件集中在 [multi-platform-yaml-automation](multi-platform-yaml-automation/) 中。旧订阅或覆写地址请在 `/main/` 后加上 `multi-platform-yaml-automation/`，文件名保持不变。私人机场地址和规则列表地址无需调整。
 
 ## OpenClash 原生配置
 
-生成器读取 `ssfjn-opclash-ruleset-custom_proxy_group.ini` 和从 `OpenClash-Custom-20261203.yaml` 派生的脱敏模板。生成文件为 `OpenClash-Custom.yaml`。DNS 和 TUN 仍由 OpenClash 管理，路由器原有的 DNS 与 AdGuard Home 设置继续在 OpenClash 中维护。
+生成器读取 `ssfjn-opclash-ruleset-custom_proxy_group.ini` 和从 `OpenClash-Custom-20261203.yaml` 派生的脱敏模板。生成文件为 `multi-platform-yaml-automation/OpenClash-Custom.yaml`。DNS 和 TUN 仍由 OpenClash 管理，路由器原有的 DNS 与 AdGuard Home 设置继续在 OpenClash 中维护。
 
 ### 兼容处理
 
@@ -48,11 +56,11 @@ ruby_map_edit "$CONFIG_FILE" "['proxy-providers']" "Airport" "['url']" 'https://
 
 ### 回滚
 
-路由器上切回独立保存的 `OpenClash-Custom-20261203.yaml`，再重启 OpenClash。新模块只绑定新配置，原配置仍使用自己的订阅设置。需要回退仓库产物时，从上一条已验证提交恢复 `OpenClash-Custom.yaml` 并单独提交。若 INI 也需要回退，应同时还原 INI 后重新验证。此前 YAML 引用的远程规则地址可能会继续更新，因此回滚 YAML 只恢复配置引用；如需复现某个时间点的远程规则，还需要单独的规则快照。
+路由器上切回独立保存的 `OpenClash-Custom-20261203.yaml`，再重启 OpenClash。新模块只绑定新配置，原配置仍使用自己的订阅设置。需要回退仓库产物时，从上一条已验证提交恢复 `multi-platform-yaml-automation/OpenClash-Custom.yaml` 并单独提交。若 INI 也需要回退，应同时还原 INI 后重新验证。此前 YAML 引用的远程规则地址可能会继续更新，因此回滚 YAML 只恢复配置引用；如需复现某个时间点的远程规则，还需要单独的规则快照。
 
 ### 首次发布与检查范围
 
-基准仓库提交为 f66e55f。请勿直接订阅模板或测试样例。将工作流合入 main，首次手动运行。成功后订阅 [主配置](https://raw.githubusercontent.com/ssfjn/ssfjn-opclash-ruleset-custom_proxy_group/main/OpenClash-Custom.yaml)，关闭第三方转换，保留原配置作为独立回退项。
+基准仓库提交为 f66e55f。请勿直接订阅模板或测试样例。将工作流合入 main，首次手动运行。成功后订阅 [主配置](https://raw.githubusercontent.com/ssfjn/ssfjn-opclash-ruleset-custom_proxy_group/main/multi-platform-yaml-automation/OpenClash-Custom.yaml)，关闭第三方转换，保留原配置作为独立回退项。
 
 测试使用 tests/baseline.ini 固定历史输入，实际生成始终读取根目录 INI。probe.yaml 将文本和 YAML 规则转为内联条目，便于内核发现远程规则解析警告。MRS 只检查压缩头、类型和条目计数，未逐条验证。两次内核检查都需无警告。手工验证成功后才将候选文件更名为正式文件。公开配置继续引用动态上游，验证只覆盖构建当时的内容。
 

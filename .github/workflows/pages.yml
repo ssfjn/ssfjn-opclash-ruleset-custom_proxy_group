@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['web/**', 'ClashMeta-Custom.yaml', '.github/workflows/pages.yml']
+    paths: ['web/**', 'multi-platform-yaml-automation/ClashMeta-Custom.yaml', '.github/workflows/pages.yml']
   workflow_run:
     workflows: ['Publish CMFA and Clash Party']
     branches: [main]

@@ -64,8 +64,8 @@ jobs:
       - name: Commit validated YAML
         shell: bash
         run: |
-          cp "$RUNNER_TEMP/OpenClash-Custom.yaml" OpenClash-Custom.yaml
-          git add -- OpenClash-Custom.yaml
+          cp "$RUNNER_TEMP/OpenClash-Custom.yaml" multi-platform-yaml-automation/OpenClash-Custom.yaml
+          git add -- multi-platform-yaml-automation/OpenClash-Custom.yaml
           if [[ -d "$RUNNER_TEMP/generated" ]]; then
             mkdir -p generated
             for src in "$RUNNER_TEMP"/generated/*.list; do

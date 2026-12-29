@@ -5,7 +5,7 @@ from scripts.generate_clashmi import convert, ROOT, PARTY
 
 class ClashMiTests(unittest.TestCase):
     def setUp(self):
-        self.source = yaml.safe_load((ROOT / PARTY).read_bytes())
+        self.source = yaml.safe_load((ROOT / "multi-platform-yaml-automation" / PARTY).read_bytes())
 
     def test_only_provider_key_changes(self):
         output = convert(self.source)

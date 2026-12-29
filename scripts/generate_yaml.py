@@ -475,7 +475,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--ini", type=Path, default=INI)
     parser.add_argument("--template", type=Path, default=ROOT / "templates/base.yaml")
-    parser.add_argument("--output", type=Path, default=ROOT / "OpenClash-Custom.yaml")
+    parser.add_argument("--output", type=Path, default=ROOT / "multi-platform-yaml-automation/OpenClash-Custom.yaml")
     parser.add_argument("--probe", type=Path, help="额外输出仅供内核检查的内联规则配置")
     parser.add_argument("--inline-local", action="store_true",
                         help="本地试用版，将自建兼容副本内嵌，无需先发布到 GitHub")

@@ -35,7 +35,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
-    result = build_override(yaml.safe_load((ROOT / DESKTOP).read_bytes()))
+    result = build_override(yaml.safe_load((ROOT / "multi-platform-yaml-automation" / DESKTOP).read_bytes()))
     args.out.mkdir(parents=True, exist_ok=True)
     write_yaml(result, args.out / OUTPUT)
     write_yaml(example_config(result), args.out / "override-test.yaml")

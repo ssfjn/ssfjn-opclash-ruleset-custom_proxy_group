@@ -5,7 +5,7 @@
 1. 在「我的配置」添加自己的机场原始订阅，记下「核心设置 → 覆写」中原先选中的项目。
 2. 进入「核心设置 → 覆写 → ＋ → 添加配置链接」，选择 yaml，备注填 SSFJN。复制下面的公开链接。
 
-   https://raw.githubusercontent.com/ssfjn/ssfjn-opclash-ruleset-custom_proxy_group/main/ClashMi-Override.yaml
+   https://raw.githubusercontent.com/ssfjn/ssfjn-opclash-ruleset-custom_proxy_group/main/multi-platform-yaml-automation/ClashMi-Override.yaml
 
 3. **导入后先恢复原来的全局覆写选择。** Android 1.0.35 会自动选中新导入项，跟随全局的其他配置也会受到影响。
 4. 在「我的配置」中打开目标订阅的菜单，选择「编辑配置 → 核心覆写 → SSFJN」，点对勾保存。检查覆写自己的更新时间间隔，建议每天更新。

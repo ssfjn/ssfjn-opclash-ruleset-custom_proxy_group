@@ -6,7 +6,7 @@ from scripts import generate_party_override as app
 
 class PartyOverrideTests(unittest.TestCase):
     def setUp(self):
-        self.profile = yaml.safe_load((app.ROOT / app.DESKTOP).read_bytes())
+        self.profile = yaml.safe_load((app.ROOT / "multi-platform-yaml-automation" / app.DESKTOP).read_bytes())
 
     def test_no_airport_or_device_settings(self):
         original = deepcopy(self.profile)

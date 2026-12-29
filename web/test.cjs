@@ -24,7 +24,7 @@ const {chromium}=require('playwright'),fs=require('fs'),assert=require('node:ass
  const [dl]=await Promise.all([page.waitForEvent('download',{timeout:5000}),page.click('#save')]);
  assert.equal(dl.suggestedFilename(),'SSFJN-CMFA.yaml');
  const out=fs.readFileSync(await dl.path(),'utf8');
- assert.equal(out,fs.readFileSync('ClashMeta-Custom.yaml','utf8').replaceAll('\r\n','\n').replace('https://subscription.invalid/replace-locally',()=>JSON.stringify(value)));
+ assert.equal(out,fs.readFileSync('multi-platform-yaml-automation/ClashMeta-Custom.yaml','utf8').replaceAll('\r\n','\n').replace('https://subscription.invalid/replace-locally',()=>JSON.stringify(value)));
  assert.equal(await page.inputValue('#url'),'');
  assert.deepEqual(errors,[]);assert.deepEqual(requests,[]);
  console.log('PASS',offline?'offline':'online layout',out.length,'zero requests');
