@@ -1,0 +1,4 @@
+# Source: https://raw.githubusercontent.com/ssfjn/ssfjn-opclash-ruleset-custom_proxy_group/main/%E8%87%AA%E5%BB%BA%E5%9B%BD%E5%86%85%E7%BD%91%E5%9D%80.list
+USER-AGENT,自建国内网址*
+DOMAIN-SUFFIX,xn--sss604efuw.com
+DOMAIN-SUFFIX,wogg.one

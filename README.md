@@ -15,6 +15,7 @@
 | OpenClash | [主配置](https://raw.githubusercontent.com/ssfjn/ssfjn-opclash-ruleset-custom_proxy_group/main/multi-platform-yaml-automation/OpenClash-Custom.yaml) | 搭配路由器本地覆写 |
 | Clash Party · Windows / macOS | [远程覆写](https://raw.githubusercontent.com/ssfjn/ssfjn-opclash-ruleset-custom_proxy_group/main/multi-platform-yaml-automation/ClashParty-Override.yaml) | [保留机场订阅和流量信息](automation/docs/CLIENTS.md) |
 | Clash Mi · Android / iOS | [远程覆写](https://raw.githubusercontent.com/ssfjn/ssfjn-opclash-ruleset-custom_proxy_group/main/multi-platform-yaml-automation/ClashMi-Override.yaml) | [绑定到指定订阅](automation/docs/CLASHMI.md) |
+| Shadowrocket · iOS | [远程分流配置](https://raw.githubusercontent.com/ssfjn/ssfjn-opclash-ruleset-custom_proxy_group/main/multi-platform-yaml-automation/Shadowrocket.conf) | [机场订阅与分流配置分开设置](automation/docs/SHADOWROCKET.md) |
 | Clash Meta for Android | [本地模板](https://raw.githubusercontent.com/ssfjn/ssfjn-opclash-ruleset-custom_proxy_group/main/multi-platform-yaml-automation/ClashMeta-Custom.yaml) | [打开离线生成器](https://ssfjn.github.io/ssfjn-opclash-ruleset-custom_proxy_group/) |
 | Clash Party · 备用方案 | [主配置](https://raw.githubusercontent.com/ssfjn/ssfjn-opclash-ruleset-custom_proxy_group/main/multi-platform-yaml-automation/ClashParty-Custom.yaml) · [本地覆写示例](https://raw.githubusercontent.com/ssfjn/ssfjn-opclash-ruleset-custom_proxy_group/main/multi-platform-yaml-automation/ClashParty-Airport.example.yaml) | [本地填写机场链接](automation/docs/CLIENTS.md) |
 

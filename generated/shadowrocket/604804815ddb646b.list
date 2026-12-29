@@ -1,0 +1,4 @@
+# Source: https://raw.githubusercontent.com/ssfjn/ssfjn-opclash-ruleset-custom_proxy_group/main/%E9%9D%9E%E9%A6%99%E6%B8%AF%E8%8A%82%E7%82%B9.list
+USER-AGENT,非香港节点*
+DOMAIN-SUFFIX,chatgpt.com
+DOMAIN-SUFFIX,openai.com
