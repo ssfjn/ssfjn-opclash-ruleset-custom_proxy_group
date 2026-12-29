@@ -54,6 +54,8 @@ def group_line(g):
     if any(re.search(r"[=\[\]#;\r\n]", item) for item in [name, *opts]):
         raise ValueError("Invalid group name")
     if g["type"] == "select":
+        if name in {"Ⓜ️ 微软服务", "🍎 苹果服务"} and "DIRECT" not in opts:
+            opts.append("DIRECT")
         opts.append("select=0")
     else:
         for k in ("url", "interval", "timeout", "tolerance"):
@@ -63,6 +65,9 @@ def group_line(g):
         pattern = g.get("filter", ".*")
         if "exclude-filter" in g:
             pattern = "^(?!.*" + g["exclude-filter"] + ").*" + pattern + ".*$"
+        if name == "♻️ 自动选择" and g["type"] == "url-test":
+            # Match HK / hk and mixed-case multiplier and exclusion labels.
+            pattern = "(?i)" + pattern
         if "," in pattern or "\n" in pattern:
             raise ValueError("Unsupported filter delimiter")
         re.compile(pattern)

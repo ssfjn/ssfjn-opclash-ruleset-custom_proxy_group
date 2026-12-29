@@ -58,3 +58,23 @@ class Shadowrocket(unittest.TestCase):
         for data in (b"PROCESS-NAME,new", b"UNKNOWN,x", b"DOMAIN,x,DIRECT", b"IP-CIDR,bad"):
             with self.assertRaises(ValueError):
                 sr.convert(data)
+
+    def test_direct_option_preserves_order(self):
+        for name in ("Ⓜ️ 微软服务", "🍎 苹果服务"):
+            group = {"name": name, "type": "select", "proxies": ["first", "second"]}
+            expected = name + " = select,first,second,DIRECT,select=0"
+            self.assertEqual(sr.group_line(group), expected)
+            group["proxies"].append("DIRECT")
+            self.assertEqual(sr.group_line(group), expected)
+        self.assertNotIn("DIRECT", sr.group_line(dict(group, name="Other", proxies=["first"])))
+
+    def test_auto_mixed_case(self):
+        g = {"name": "♻️ 自动选择", "type": "url-test", "use": ["Airport"],
+             "filter": "(香港|HK|Hong Kong)", "exclude-filter": "(IEPL|2x|emby)"}
+        line = sr.group_line(g)
+        self.assertNotIn("hidden=1", line)
+        rx = re.compile(line.split("policy-regex-filter=")[1])
+        for label in ("香港 1x", "hk 01", "HONG KONG 03"):
+            self.assertTrue(rx.search(label))
+        for label in ("HK 2X", "HK iepl", "Emby 香港", "Singapore"):
+            self.assertFalse(rx.search(label))
