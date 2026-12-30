@@ -4,3 +4,14 @@ __pycache__/
 OpenClash-Custom-20*.yaml
 .env*
 probe.yaml
+SSFJN-CMFA*.yaml
+SSFJN-CMFA*.yml
+*.private.yaml
+*.private.yml
+*.local.yml
+*.backup.yaml
+*.backup.yml
+*.bak
+private/
+secrets/
+_site/

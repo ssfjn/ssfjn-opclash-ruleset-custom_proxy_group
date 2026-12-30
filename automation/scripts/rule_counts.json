@@ -1,0 +1,21 @@
+{
+  "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Apple.list": 29,
+  "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/BanAD.list": 589,
+  "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/BanProgramAD.list": 1016,
+  "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ChinaCompanyIp.list": 208,
+  "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ChinaDomain.list": 643,
+  "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/GoogleCN.list": 29,
+  "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/LocalAreaNetwork.list": 37,
+  "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Microsoft.list": 79,
+  "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyLite.list": 499,
+  "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyMedia.list": 310,
+  "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/GoogleFCM.list": 44,
+  "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Netflix.list": 40,
+  "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/SteamCN.list": 17,
+  "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Telegram.list": 13,
+  "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/UnBan.list": 31,
+  "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Xbox.list": 7,
+  "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/OpenAI/OpenAI.list": 35,
+  "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Spotify/Spotify.list": 30,
+  "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/TikTok/TikTok.list": 35
+}
