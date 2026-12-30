@@ -191,6 +191,13 @@ rule-providers:
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/BanProgramAD.list
     path: ./rule_provider/ban-program.list
     interval: 86400
+  taiwan:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/ssfjn/ssfjn-opclash-ruleset-custom_proxy_group/main/generated/00ade940d16e6963c3d20397.list
+    path: ./rule_provider/taiwan.list
+    interval: 86400
   meta:
     type: http
     behavior: classical
@@ -330,6 +337,7 @@ rules:
 - RULE-SET,unban,🎯 全球直连
 - RULE-SET,ban-ad,🛑 全球拦截
 - RULE-SET,ban-program,🍃 应用净化
+- RULE-SET,taiwan,🖥️ Google TV
 - RULE-SET,meta,🥽 MetaQuest
 - RULE-SET,non-hk,🎥 奈飞视频
 - RULE-SET,rules-a9f09ade6ecea6c8,🎥 奈飞视频
