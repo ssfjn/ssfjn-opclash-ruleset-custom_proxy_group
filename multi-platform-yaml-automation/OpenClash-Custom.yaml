@@ -202,7 +202,7 @@ rule-providers:
     type: http
     behavior: classical
     format: text
-    url: https://raw.githubusercontent.com/ssfjn/ssfjn-opclash-ruleset-custom_proxy_group/main/generated/624d33bdf711193e18dcaabd.list
+    url: https://raw.githubusercontent.com/ssfjn/ssfjn-opclash-ruleset-custom_proxy_group/main/generated/f3ebf8245c2917fbcf58e1a3.list
     path: ./rule_provider/meta.list
     interval: 86400
   non-hk:
