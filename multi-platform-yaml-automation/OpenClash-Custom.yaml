@@ -258,7 +258,7 @@ rule-providers:
     type: http
     behavior: classical
     format: text
-    url: https://raw.githubusercontent.com/ssfjn/ssfjn-opclash-ruleset-custom_proxy_group/main/generated/3f555e1d93d61414d9ba29c1.list
+    url: https://raw.githubusercontent.com/ssfjn/ssfjn-opclash-ruleset-custom_proxy_group/main/generated/109f245938f95f36a80ad031.list
     path: ./rule_provider/custom-overseas.list
     interval: 86400
   xbox:
